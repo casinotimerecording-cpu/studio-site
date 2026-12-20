@@ -19,7 +19,7 @@
       <ul>
         <li><a href="#records">Records</a></li>
         <li><a href="#about">About</a></li>
-        <li><a href="#booking">Book</a></li>
+        <li><a href="#contact">Book</a></li>
       </ul>
     </nav>
   </header>
@@ -30,7 +30,7 @@
       <img class="hero-logo" src="images/logo.jpg" alt="Casino Time Recording logo" width="500" height="500">
       <h1>Casino Time Recording</h1>
       <p class="tagline">Recording studio &middot; Minneapolis, MN</p>
-      <a class="button" href="#booking">Book a session</a>
+      <a class="button" href="#contact">Book a session</a>
     </section>
 
     <section id="records" class="section">
@@ -48,11 +48,52 @@
       </p>
     </section>
 
-    <section id="booking" class="section">
+    <section id="contact" class="section">
       <h2>Book a Session</h2>
-      <p class="section-intro">Pick a date and time, and I'll get back to you to confirm.</p>
-      <!-- Booking widget goes here (step 4). -->
-      <div class="booking-placeholder">Booking calendar coming soon.</div>
+      <p class="section-intro">Tell me about your project and I'll get back to you with available dates.</p>
+
+      <!-- Submissions go to Formspree, which emails them to me.
+           Replace YOUR_FORM_ID with the ID from formspree.io. -->
+      <form class="contact-form" id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <div class="field">
+          <label for="cf-name">Name</label>
+          <input id="cf-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="cf-email">Email</label>
+          <input id="cf-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="cf-artist">Artist / band <span class="optional">optional</span></label>
+          <input id="cf-artist" name="artist" type="text">
+        </div>
+        <div class="field">
+          <label for="cf-service">I'm looking for</label>
+          <select id="cf-service" name="service">
+            <option>Recording &amp; mixing</option>
+            <option>Recording</option>
+            <option>Mixing</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field field-wide">
+          <label for="cf-dates">Rough timing <span class="optional">optional</span></label>
+          <input id="cf-dates" name="timing" type="text" placeholder="e.g. a weekend in March, or flexible">
+        </div>
+        <div class="field field-wide">
+          <label for="cf-message">About the project</label>
+          <textarea id="cf-message" name="message" rows="5" required placeholder="What are you working on? How many songs, who's playing, any references..."></textarea>
+        </div>
+
+        <!-- Spam trap: hidden from people, bots fill it in, Formspree discards those. -->
+        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="_subject" value="New session inquiry, Casino Time Recording">
+
+        <div class="form-actions field-wide">
+          <button class="button" type="submit">Send</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
     </section>
 
   </main>
@@ -61,6 +102,7 @@
     <p>Casino Time Recording &middot; Minneapolis, MN</p>
     <p><a href="https://www.instagram.com/casinotimerecording/" target="_blank" rel="noopener">Instagram</a></p>
     <p class="fine">&copy; <span id="year">2026</span> Casino Time Recording</p>
+    <p class="fine">GitHub hosts this site. Formspree delivers contact form messages. No analytics or advertising tools.</p>
   </footer>
 
   <script src="js/records.js"></script>

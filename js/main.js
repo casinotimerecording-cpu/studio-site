@@ -44,3 +44,38 @@ renderCovers();
 
 // Keep the footer copyright year current.
 document.getElementById('year').textContent = new Date().getFullYear();
+
+// Contact form: submit to Formspree in the background and show the result inline.
+const form = document.getElementById('contact-form');
+const statusEl = document.getElementById('form-status');
+
+if (form) {
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    if (form.action.includes('YOUR_FORM_ID')) {
+      statusEl.textContent = 'The contact form isn\u2019t connected yet. Please reach out on Instagram for now.';
+      return;
+    }
+
+    const button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    statusEl.textContent = 'Sending\u2026';
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      form.reset();
+      form.classList.add('sent');
+      statusEl.textContent = 'Thanks! Your message is on its way. I\u2019ll get back to you soon.';
+    } catch (err) {
+      statusEl.textContent = 'Something went wrong sending that. Please try again, or reach out on Instagram.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+}

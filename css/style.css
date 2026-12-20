@@ -194,12 +194,54 @@ img { display: block; max-width: 100%; height: auto; }
   .cover-info { opacity: 1; background: linear-gradient(to top, rgba(20,20,20,0.8), transparent 55%); }
 }
 
-/* ---------- Booking ---------- */
-.booking-placeholder {
-  padding: 3rem 1.5rem;
-  border: 1.5px dashed var(--rule);
-  text-align: center;
-  color: var(--muted);
+/* ---------- Contact form ---------- */
+.contact-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem 1.5rem;
+  max-width: 44rem;
+}
+.field { display: flex; flex-direction: column; gap: 0.4rem; }
+.field-wide { grid-column: 1 / -1; }
+
+.field label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.optional { font-weight: 400; letter-spacing: 0.06em; text-transform: none; color: var(--muted); margin-left: 0.3rem; }
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: #faf8f3;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+.field textarea { resize: vertical; }
+.field input::placeholder,
+.field textarea::placeholder { color: #a39d91; }
+.field input:focus,
+.field select:focus,
+.field textarea:focus { outline: none; border-color: var(--ink); }
+
+.form-actions { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+.contact-form button { background: none; color: var(--ink); cursor: pointer; font-family: inherit; }
+.contact-form button:disabled { opacity: 0.5; cursor: wait; }
+.form-status { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.contact-form.sent .form-status { color: var(--ink); }
+
+/* Honeypot: off-screen, invisible to people. */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+@media (max-width: 560px) {
+  .contact-form { grid-template-columns: 1fr; }
 }
 
 /* ---------- Footer ---------- */
